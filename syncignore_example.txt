@@ -1,0 +1,49 @@
+# File Sync Utility - Ignore Patterns
+# Use .gitignore-style syntax
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Large files
+*.iso
+*.dmg
+*.zip
+*.tar.gz
+
+# Exclude specific directories
+node_modules/
+.git/
+.svn/
+
+# Include exceptions (use ! prefix)
+!important.log

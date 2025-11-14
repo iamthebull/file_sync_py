@@ -1,0 +1,89 @@
+{
+  "sync_configurations": [
+    {
+      "name": "Development Backup",
+      "description": "Backup development projects to external drive",
+      "source_dir": "~/projects",
+      "destination_dir": "/mnt/backup/projects",
+      "watch": true,
+      "sync_deletions": true,
+      "conflict_resolution": "newest",
+      "recursive": true,
+      "check_interval": 2,
+      "ignore_file": ".syncignore"
+    },
+    {
+      "name": "Build Distribution",
+      "description": "Copy build artifacts to distribution folder",
+      "source_dir": "./dist",
+      "destination_dir": "./releases",
+      "watch": false,
+      "sync_deletions": true,
+      "conflict_resolution": "source",
+      "recursive": true,
+      "ignore_file": ".buildignore"
+    },
+    {
+      "name": "Documents Sync",
+      "description": "Sync documents folder to cloud staging",
+      "source_dir": "~/Documents",
+      "destination_dir": "~/CloudSync",
+      "watch": true,
+      "sync_deletions": false,
+      "conflict_resolution": "prompt",
+      "recursive": true,
+      "check_interval": 5,
+      "ignore_file": ".cloudignore"
+    }
+  ],
+  "default_ignore_patterns": [
+    ".git/",
+    ".svn/",
+    "__pycache__/",
+    "*.pyc",
+    "*.pyo",
+    "*.pyd",
+    ".Python",
+    "*.so",
+    "*.dylib",
+    ".DS_Store",
+    "Thumbs.db",
+    "desktop.ini",
+    "*.swp",
+    "*.swo",
+    "*~",
+    ".vscode/",
+    ".idea/",
+    "node_modules/",
+    "venv/",
+    "env/",
+    ".env",
+    "*.log",
+    ".file_sync_metadata.json"
+  ],
+  "notes": {
+    "conflict_strategies": {
+      "source": "Always use source file",
+      "destination": "Keep destination file",
+      "newest": "Use file with latest modification time",
+      "prompt": "Ask user for each conflict"
+    },
+    "ignore_patterns": {
+      "syntax": ".gitignore-style patterns",
+      "negation": "Use ! prefix to include files that would otherwise be ignored",
+      "directory_only": "End pattern with / to match directories only",
+      "examples": [
+        "*.log - ignore all .log files",
+        "!important.log - but include important.log",
+        "temp/ - ignore temp directory",
+        "/root.txt - ignore root.txt only in root"
+      ]
+    },
+    "performance_tips": [
+      "Increase check_interval for less CPU usage",
+      "Use specific ignore patterns to exclude unnecessary files",
+      "Disable sync_deletions if not needed",
+      "Run initial sync without watch, then enable watch mode"
+    ]
+  }
+}
