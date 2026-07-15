@@ -1,0 +1,5 @@
+.venv
+architecture
+.vscode
+file_sync.log
+__pycache__
