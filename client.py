@@ -5,7 +5,7 @@ import node
 hasher = FileHasher()
 
 async def main():
-	host = "10.0.1.25"
+	host = "10.0.1.26"
 	port = 55555
 	client = node.NodeClient(host, port)
 	await client.send_text('hello from client')
